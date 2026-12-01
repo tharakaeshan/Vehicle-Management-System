@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080f20">
+
+    <title>My Profile | SmartVehicle</title>
+
+    <script>
+        try {
+            const saved =
+                localStorage.getItem("smartvehicle-theme");
+
+            document.documentElement.dataset.theme =
+                saved === "light" ? "light" : "dark";
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lesson15.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="luxury-dashboard l15-page"
+      data-page-title="My Profile">
+
+    <main class="lux-page-main">
+
+        <section class="lux-page-intro">
+            <span class="lux-section-kicker">
+                PERSONAL ACCOUNT
+            </span>
+
+            <h2>My Profile 👤</h2>
+
+            <p>
+                Manage your account details
+                and personal information.
+            </p>
+        </section>
+
+        <div class="l15-profile-content">
+
+            <section class="l15-panel">
+                <span class="l15-kicker">
+                    ACCOUNT INFORMATION
+                </span>
+
+                <h2>My Account</h2>
+
+                <p class="l15-subtitle">
+                    Your current account details.
+                </p>
+
+                <div class="l15-info-row">
+                    <strong>Logged-in Email</strong>
+                    <span id="currentUserEmail">
+                        Loading...
+                    </span>
+                </div>
+
+                <div class="l15-info-row">
+                    <strong>User ID</strong>
+                    <span id="currentUserId">
+                        Loading...
+                    </span>
+                </div>
+
+                <a href="index.html"
+                   class="back-link">
+                    ← Back to Dashboard
+                </a>
+            </section>
+
+            <section class="l15-panel">
+                <span class="l15-kicker">
+                    PROFILE SETTINGS
+                </span>
+
+                <h2>Edit Profile</h2>
+
+                <p class="l15-subtitle">
+                    Update your personal information.
+                </p>
+
+                <form id="profileForm">
+
+                    <label for="profileName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profileName"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="profileEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="profileEmail"
+                        disabled
+                    >
+
+                    <button type="submit">
+                        Update Profile
+                    </button>
+                </form>
+
+                <p id="authMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <div class="l15-profile-actions">
+                    <button
+                        id="logoutBtn"
+                        class="delete-btn"
+                        type="button">
+                        Logout
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="lux-footer">
+            <strong>SmartVehicle</strong>
+            <span>Designed for smarter journeys.</span>
+            <small>© 2026 SmartVehicle</small>
+        </footer>
+    </main>
+
+    <script src="app-shell.js"></script>
+
+    <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+                const script =
+                    document.createElement("script");
+
+                script.src = "theme.js";
+                document.body.appendChild(script);
+            },
+            { once: true }
+        );
+    </script>
+
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="pwa.js"></script>
+</body>
+</html>

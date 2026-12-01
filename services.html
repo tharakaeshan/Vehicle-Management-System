@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta id="themeColor"
+          name="theme-color"
+          content="#080f20">
+
+    <title>Vehicle Services | SmartVehicle</title>
+
+    <script>
+        try {
+            const theme =
+                localStorage.getItem("smartvehicle-theme");
+
+            document.documentElement.dataset.theme =
+                theme === "light" ? "light" : "dark";
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon"
+          href="./icons/icon-192.png">
+</head>
+
+<body class="luxury-dashboard"
+      data-page-title="Services">
+
+    <main class="lux-page-main">
+
+        <section class="lux-page-intro">
+            <span class="lux-section-kicker">
+                VEHICLE MAINTENANCE
+            </span>
+
+            <h2>Service Management 🔧</h2>
+
+            <p>
+                Track your vehicle maintenance,
+                service costs and service history.
+            </p>
+        </section>
+
+        <section class="card">
+            <h3>Add Service Record</h3>
+
+            <form id="serviceForm">
+
+                <label for="serviceVehicle">
+                    Select Vehicle
+                </label>
+
+                <select id="serviceVehicle" required>
+                    <option value="">
+                        Select Vehicle
+                    </option>
+                </select>
+
+                <label for="serviceType">
+                    Service Type
+                </label>
+
+                <select id="serviceType" required>
+                    <option value="">
+                        Select Service Type
+                    </option>
+                    <option value="Full Service">
+                        Full Service
+                    </option>
+                    <option value="Oil Change">
+                        Oil Change
+                    </option>
+                    <option value="Brake Service">
+                        Brake Service
+                    </option>
+                    <option value="Engine Repair">
+                        Engine Repair
+                    </option>
+                    <option value="Other">
+                        Other
+                    </option>
+                </select>
+
+                <label for="serviceDate">
+                    Service Date
+                </label>
+
+                <input
+                    type="date"
+                    id="serviceDate"
+                    required
+                >
+
+                <label for="serviceMileage">
+                    Service Mileage (km)
+                </label>
+
+                <input
+                    type="number"
+                    id="serviceMileage"
+                    min="0"
+                    placeholder="25000"
+                    required
+                >
+
+                <label for="nextServiceMileage">
+                    Next Service Mileage (km)
+                </label>
+
+                <input
+                    type="number"
+                    id="nextServiceMileage"
+                    min="0"
+                    placeholder="30000"
+                    required
+                >
+
+                <label for="serviceCost">
+                    Service Cost (LKR)
+                </label>
+
+                <input
+                    type="number"
+                    id="serviceCost"
+                    min="0"
+                    step="0.01"
+                    placeholder="5000"
+                    required
+                >
+
+                <label for="serviceNotes">
+                    Service Notes
+                </label>
+
+                <textarea
+                    id="serviceNotes"
+                    rows="3"
+                    placeholder="Oil filter changed..."
+                ></textarea>
+
+                <button type="submit">
+                    Save Service
+                </button>
+            </form>
+        </section>
+
+        <section class="vehicle-list">
+            <span class="lux-section-kicker">
+                MAINTENANCE RECORDS
+            </span>
+
+            <h2>Service History</h2>
+
+            <div id="serviceContainer"></div>
+        </section>
+
+        <footer class="lux-footer">
+            <strong>SmartVehicle</strong>
+            <span>Designed for smarter journeys.</span>
+            <small>© 2026 SmartVehicle</small>
+        </footer>
+    </main>
+
+    <script src="app-shell.js"></script>
+
+    <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+                const script =
+                    document.createElement("script");
+
+                script.src = "theme.js";
+                document.body.appendChild(script);
+            },
+            { once: true }
+        );
+    </script>
+
+    <!-- ORIGINAL SERVICE LOGIC -->
+    <script type="module" src="services.js"></script>
+
+    <!-- PWA -->
+    <script type="module" src="pwa.js"></script>
+
+</body>
+</html>

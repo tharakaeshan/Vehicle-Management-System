@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080f20">
+
+    <title>Login | SmartVehicle</title>
+
+    <script>
+        try {
+            const saved =
+                localStorage.getItem("smartvehicle-theme");
+
+            document.documentElement.dataset.theme =
+                saved === "light" ? "light" : "dark";
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lesson15.css">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body class="l15-page l15-auth-body">
+
+    <div class="l15-auth-theme">
+        <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch theme">
+            <span id="themeIcon">☀️</span>
+            <span id="themeText">Light Mode</span>
+        </button>
+    </div>
+
+    <main class="l15-auth-layout">
+
+        <!-- LEFT BRAND SECTION -->
+        <section class="l15-auth-hero">
+
+            <a href="index.html"
+               class="l15-auth-brand">
+                <span>🚘</span>
+                SmartVehicle
+            </a>
+
+            <div class="l15-auth-hero-content">
+
+                <span class="l15-kicker">
+                    YOUR SMART DRIVING COMPANION
+                </span>
+
+                <h1>Welcome Back.</h1>
+
+                <p>
+                    Manage your vehicles, track services,
+                    store documents and drive smarter
+                    with SmartVehicle.
+                </p>
+
+                <!-- SMART VEHICLE ILLUSTRATION -->
+                <div class="l15-auth-visual"
+                     aria-label="SmartVehicle illustration">
+
+                    <div class="l15-auth-visual-title">
+                        <strong>Smart Driving</strong>
+                        <span>● ALL SYSTEMS READY</span>
+                    </div>
+
+                    <div class="l15-vehicle-art">
+
+                        <div class="l15-road"></div>
+
+                        <div class="l15-car"></div>
+
+                    </div>
+
+                    <div class="l15-visual-stats">
+
+                        <div class="l15-mini-stat">
+                            <strong>✓ Documents</strong>
+                            <small>Keep them organized</small>
+                        </div>
+
+                        <div class="l15-mini-stat">
+                            <strong>✓ Services</strong>
+                            <small>Track maintenance</small>
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- END ILLUSTRATION -->
+
+            </div>
+
+            <p class="l15-auth-foot">
+                © 2026 SmartVehicle • Drive Smarter
+            </p>
+
+        </section>
+
+        <!-- RIGHT LOGIN FORM -->
+        <section class="l15-auth-side">
+
+            <div class="l15-auth-card">
+
+                <span class="l15-kicker">
+                    SECURE ACCOUNT ACCESS
+                </span>
+
+                <h2>Sign in to your account</h2>
+
+                <p class="l15-subtitle">
+                    Enter your details to continue.
+                </p>
+
+                <section class="l15-panel">
+
+                    <form id="loginForm">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button type="submit">
+                            Sign In →
+                        </button>
+
+                    </form>
+
+                    <p id="authMessage"
+                       role="status"
+                       aria-live="polite"></p>
+
+                    <p class="l15-auth-switch">
+                        Don't have an account?
+                        <a href="register.html">
+                            Create Account
+                        </a>
+                    </p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="theme.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="pwa.js"></script>
+
+</body>
+</html>

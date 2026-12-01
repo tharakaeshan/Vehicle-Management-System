@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta id="themeColor"
+          name="theme-color"
+          content="#080f20">
+
+    <title>My Vehicles | SmartVehicle</title>
+
+    <script>
+        try {
+            const theme =
+                localStorage.getItem("smartvehicle-theme");
+
+            document.documentElement.dataset.theme =
+                theme === "light" ? "light" : "dark";
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon"
+          href="./icons/icon-192.png">
+</head>
+
+<body class="luxury-dashboard"
+      data-page-title="My Vehicles">
+
+    <main class="lux-page-main">
+
+        <section class="lux-page-intro">
+            <span class="lux-section-kicker">
+                YOUR PERSONAL GARAGE
+            </span>
+
+            <h2>My Vehicles 🚗</h2>
+
+            <p>
+                Add and manage your registered vehicles.
+                Everything about your vehicles in one place.
+            </p>
+        </section>
+
+        <section class="card">
+            <h3 id="formTitle">Add New Vehicle</h3>
+
+            <form id="vehicleForm">
+
+                <label for="vehicleNumber">
+                    Vehicle Number
+                </label>
+
+                <input
+                    type="text"
+                    id="vehicleNumber"
+                    placeholder="ABC-1234"
+                    required
+                >
+
+                <label for="vehicleType">
+                    Vehicle Type
+                </label>
+
+                <select id="vehicleType" required>
+                    <option value="">
+                        Select Vehicle Type
+                    </option>
+                    <option value="Car">Car</option>
+                    <option value="Motorcycle">
+                        Motorcycle
+                    </option>
+                    <option value="Van">Van</option>
+                    <option value="Bus">Bus</option>
+                    <option value="Lorry">Lorry</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="vehicleBrand">
+                    Vehicle Brand
+                </label>
+
+                <input
+                    type="text"
+                    id="vehicleBrand"
+                    placeholder="Toyota / Honda / Bajaj"
+                    required
+                >
+
+                <label for="vehicleModel">
+                    Vehicle Model
+                </label>
+
+                <input
+                    type="text"
+                    id="vehicleModel"
+                    placeholder="Corolla / Civic / Pulsar"
+                    required
+                >
+
+                <label for="vehicleYear">
+                    Manufacture Year
+                </label>
+
+                <input
+                    type="number"
+                    id="vehicleYear"
+                    placeholder="2020"
+                    min="1900"
+                    max="2100"
+                    required
+                >
+
+                <label for="vehicleMileage">
+                    Current Mileage (km)
+                </label>
+
+                <input
+                    type="number"
+                    id="vehicleMileage"
+                    placeholder="25000"
+                    min="0"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="saveBtn">
+                    Save Vehicle
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelBtn"
+                    hidden>
+                    Cancel Edit
+                </button>
+            </form>
+        </section>
+
+        <section class="vehicle-list">
+            <span class="lux-section-kicker">
+                VEHICLE COLLECTION
+            </span>
+
+            <h2>Registered Vehicles</h2>
+
+            <div id="vehicleContainer"></div>
+        </section>
+
+        <footer class="lux-footer">
+            <strong>SmartVehicle</strong>
+            <span>Designed for smarter journeys.</span>
+            <small>© 2026 SmartVehicle</small>
+        </footer>
+    </main>
+
+    <!-- CREATE SHARED UI -->
+    <script src="app-shell.js"></script>
+
+    <!-- LOAD THEME AFTER UI IS READY -->
+    <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+                const script =
+                    document.createElement("script");
+
+                script.src = "theme.js";
+                document.body.appendChild(script);
+            },
+            { once: true }
+        );
+    </script>
+
+    <!-- ORIGINAL VEHICLE LOGIC -->
+    <script type="module" src="vehicles.js"></script>
+
+    <!-- PWA -->
+    <script type="module" src="pwa.js"></script>
+
+</body>
+</html>
