@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f20" id="themeColor">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SmartVehicle">
+    <title>SmartVehicle | Dashboard</title>
+
+    <script>
+        try {
+            const savedTheme =
+                localStorage.getItem("smartvehicle-theme") || "dark";
+            document.documentElement.dataset.theme =
+                savedTheme === "light" ? "light" : "dark";
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+
+<body class="luxury-dashboard">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="lux-sidebar" aria-label="Main navigation">
+
+        <a href="index.html" class="lux-brand">
+            <span class="lux-brand-logo">🚘</span>
+            <span>
+                <strong>SmartVehicle</strong>
+                <small>PREMIUM CONTROL</small>
+            </span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="active" aria-current="page">
+                <span>◈</span> Overview
+            </a>
+
+            <a href="vehicles.html">
+                <span>🚗</span> My Vehicles
+            </a>
+
+            <a href="services.html">
+                <span>🔧</span> Services
+            </a>
+
+            <a href="documents.html">
+                <span>📁</span> Documents
+            </a>
+
+            <a href="garages.html">
+                <span>📍</span> Garage Finder
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">ACCOUNT</div>
+
+        <nav class="sidebar-nav">
+            <a href="profile.html">
+                <span>👤</span> My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-premium-card">
+                <span class="sidebar-premium-icon">✦</span>
+                <strong>Drive Smarter.</strong>
+                <p>Your vehicle essentials in one place.</p>
+                <a href="vehicles.html">Explore Vehicles →</a>
+            </div>
+
+            <small>SmartVehicle • Version 2.0</small>
+        </div>
+    </aside>
+
+    <!-- MAIN APP -->
+    <div class="lux-app">
+
+        <header class="lux-topbar">
+            <div class="topbar-left">
+                <span class="topbar-kicker">
+                    SMART VEHICLE ASSISTANT
+                </span>
+
+                <h1>
+                    Overview
+                    <span class="topbar-spark">✦</span>
+                </h1>
+            </div>
+
+            <div class="topbar-right">
+
+                <!-- NEW THEME BUTTON -->
+                <button id="themeToggle"
+                        class="theme-toggle"
+                        type="button"
+                        aria-label="Switch to light mode"
+                        title="Change Theme">
+                    <span id="themeIcon">☀️</span>
+                    <span id="themeText">Light Mode</span>
+                </button>
+
+                <span class="topbar-live">
+                    <span class="live-dot"></span>
+                    My Workspace
+                </span>
+
+                <a href="profile.html"
+                   class="topbar-avatar"
+                   aria-label="My Profile">
+                    👤
+                </a>
+            </div>
+        </header>
+
+        <!-- AUTH LOADING -->
+        <div id="authLoading" class="lux-loading">
+            <span class="lux-spinner"></span>
+            <p>Preparing your workspace...</p>
+        </div>
+
+        <!-- PROTECTED DASHBOARD -->
+        <main id="protectedContent" class="lux-main" hidden>
+
+            <!-- HERO -->
+            <section class="lux-hero">
+                <div class="lux-hero-content">
+
+                    <div class="lux-eyebrow">
+                        <span class="lux-eyebrow-dot"></span>
+                        YOUR PERSONAL VEHICLE HUB
+                    </div>
+
+                    <h2>
+                        Your journey.<br>
+                        <span>Our priority.</span>
+                    </h2>
+
+                    <p>
+                        Take control of your vehicles,
+                        stay ahead of maintenance,
+                        and never miss an important reminder.
+                    </p>
+
+                    <div class="lux-hero-actions">
+                        <a href="vehicles.html"
+                           class="lux-primary-link">
+                            Explore My Vehicles
+                            <span>↗</span>
+                        </a>
+
+                        <a href="profile.html"
+                           class="lux-outline-link">
+                            My Profile
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lux-hero-art" aria-hidden="true">
+                    <div class="lux-art-ring lux-ring-one"></div>
+                    <div class="lux-art-ring lux-ring-two"></div>
+                    <div class="lux-art-car">🚘</div>
+                    <span class="lux-art-label">
+                        SMART MOBILITY
+                    </span>
+                </div>
+            </section>
+
+            <!-- DASHBOARD HEADING -->
+            <div class="dashboard-heading lux-section-heading">
+                <div>
+                    <span class="lux-section-kicker">
+                        YOUR WORKSPACE
+                    </span>
+
+                    <h2>Dashboard Overview</h2>
+                    <p>Everything important, at a glance.</p>
+                </div>
+
+                <button id="notificationBtn"
+                        class="notification-btn"
+                        type="button"
+                        aria-label="Open notifications"
+                        aria-expanded="false">
+                    <span class="notification-icon">🔔</span>
+                    <span>Notifications</span>
+
+                    <span id="notificationBadge"
+                          class="notification-badge"
+                          hidden>0</span>
+                </button>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <section id="notificationPanel"
+                     class="card notification-panel"
+                     hidden>
+
+                <div class="notification-heading">
+                    <div>
+                        <span class="lux-section-kicker">
+                            IMPORTANT UPDATES
+                        </span>
+
+                        <h2>Notification Center</h2>
+                    </div>
+
+                    <button id="closeNotifications"
+                            type="button">
+                        Close
+                    </button>
+                </div>
+
+                <p class="lux-muted">
+                    Important document and service reminders.
+                </p>
+
+                <div class="notification-toolbar">
+                    <button id="allNotifications"
+                            class="filter-active"
+                            type="button">
+                        All
+                    </button>
+
+                    <button id="unreadNotifications"
+                            type="button">
+                        Unread
+                    </button>
+
+                    <button id="markAllRead"
+                            type="button">
+                        Mark All as Read
+                    </button>
+                </div>
+
+                <p id="notificationMessage" role="status"></p>
+
+                <div id="notificationList">
+                    <p>Loading notifications...</p>
+                </div>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid lux-stats"
+                     aria-label="Vehicle statistics">
+
+                <article class="stat-card lux-stat lux-stat-blue">
+                    <div class="lux-stat-top">
+                        <span class="lux-stat-icon">🚗</span>
+                        <span class="lux-stat-arrow">↗</span>
+                    </div>
+
+                    <span class="lux-stat-category">MY GARAGE</span>
+                    <h3>Total Vehicles</h3>
+                    <p id="totalVehicles">...</p>
+                    <small>Vehicles in your account</small>
+                </article>
+
+                <article class="stat-card lux-stat lux-stat-purple">
+                    <div class="lux-stat-top">
+                        <span class="lux-stat-icon">📁</span>
+                        <span class="lux-stat-arrow">↗</span>
+                    </div>
+
+                    <span class="lux-stat-category">YOUR RECORDS</span>
+                    <h3>Saved Documents</h3>
+                    <p id="totalDocuments">...</p>
+                    <small>Stored in your account</small>
+                </article>
+
+                <article class="stat-card lux-stat lux-stat-amber">
+                    <div class="lux-stat-top">
+                        <span class="lux-stat-icon">📋</span>
+                        <span class="lux-stat-arrow">↗</span>
+                    </div>
+
+                    <span class="lux-stat-category">EXPIRY TRACKER</span>
+                    <h3>Document Alerts</h3>
+                    <p id="documentAlerts">...</p>
+
+                    <small>
+                        Expired:
+                        <span id="expiredDocuments">0</span>
+                        &nbsp;•&nbsp;
+                        Soon:
+                        <span id="expiringDocuments">0</span>
+                    </small>
+                </article>
+
+                <article class="stat-card lux-stat lux-stat-green">
+                    <div class="lux-stat-top">
+                        <span class="lux-stat-icon">🔧</span>
+                        <span class="lux-stat-arrow">↗</span>
+                    </div>
+
+                    <span class="lux-stat-category">MAINTENANCE</span>
+                    <h3>Service Alerts</h3>
+                    <p id="serviceAlerts">...</p>
+
+                    <small>
+                        Due:
+                        <span id="servicesDue">0</span>
+                        &nbsp;•&nbsp;
+                        Soon:
+                        <span id="servicesSoon">0</span>
+                    </small>
+                </article>
+            </section>
+
+            <!-- ALERTS + ACTIVITIES -->
+            <div class="lux-content-grid">
+
+                <section class="card dashboard-panel lux-panel">
+
+                    <div class="lux-panel-header">
+                        <div class="lux-panel-title">
+                            <span class="lux-panel-icon amber">⚡</span>
+
+                            <div>
+                                <span class="lux-section-kicker">
+                                    STAY INFORMED
+                                </span>
+
+                                <h2>Upcoming Alerts</h2>
+                            </div>
+                        </div>
+
+                        <span class="lux-panel-tag">LIVE</span>
+                    </div>
+
+                    <p class="lux-panel-subtitle">
+                        Document expiry dates and upcoming services.
+                    </p>
+
+                    <div id="alertsContainer">
+                        <p>Loading alerts...</p>
+                    </div>
+                </section>
+
+                <section class="card dashboard-panel lux-panel">
+
+                    <div class="lux-panel-header">
+                        <div class="lux-panel-title">
+                            <span class="lux-panel-icon blue">◷</span>
+
+                            <div>
+                                <span class="lux-section-kicker">
+                                    YOUR TIMELINE
+                                </span>
+
+                                <h2>Recent Activities</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="lux-panel-subtitle">
+                        Your latest vehicle, document
+                        and service records.
+                    </p>
+
+                    <div id="activitiesContainer">
+                        <p>Loading activities...</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <section class="lux-quick-section">
+
+                <div class="lux-section-heading">
+                    <div>
+                        <span class="lux-section-kicker">
+                            QUICK ACCESS
+                        </span>
+
+                        <h2>Explore SmartVehicle</h2>
+                        <p>Your essential tools, one tap away.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard lux-quick-grid">
+
+                    <article class="card lux-action-card">
+                        <span class="lux-action-icon blue">🚗</span>
+                        <h3>My Vehicles</h3>
+                        <p>Manage your vehicles and their details.</p>
+
+                        <button id="vehicleBtn" type="button">
+                            Open Vehicles <span>↗</span>
+                        </button>
+                    </article>
+
+                    <article class="card lux-action-card">
+                        <span class="lux-action-icon purple">📁</span>
+                        <h3>Documents</h3>
+                        <p>Keep important vehicle documents safe.</p>
+
+                        <button id="documentBtn" type="button">
+                            Open Documents <span>↗</span>
+                        </button>
+                    </article>
+
+                    <article class="card lux-action-card">
+                        <span class="lux-action-icon amber">🔧</span>
+                        <h3>Maintenance</h3>
+                        <p>Track your vehicle service history.</p>
+
+                        <button id="serviceBtn" type="button">
+                            Open Services <span>↗</span>
+                        </button>
+                    </article>
+
+                    <article class="card lux-action-card">
+                        <span class="lux-action-icon green">📍</span>
+                        <h3>Garage Finder</h3>
+                        <p>Discover nearby garages and assistance.</p>
+
+                        <button id="garageBtn" type="button">
+                            Find Garages <span>↗</span>
+                        </button>
+                    </article>
+
+                </div>
+            </section>
+
+            <footer class="lux-footer">
+                <strong>SmartVehicle</strong>
+                <span>Designed for smarter journeys.</span>
+                <small>© 2026 SmartVehicle</small>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="lux-mobile-nav" aria-label="Mobile navigation">
+
+        <a href="index.html" class="active" aria-current="page">
+            <span>⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="vehicles.html">
+            <span>🚗</span>
+            <small>Vehicles</small>
+        </a>
+
+        <a href="services.html">
+            <span>🔧</span>
+            <small>Services</small>
+        </a>
+
+        <a href="documents.html">
+            <span>📁</span>
+            <small>Docs</small>
+        </a>
+
+        <a href="profile.html">
+            <span>👤</span>
+            <small>Profile</small>
+        </a>
+
+    </nav>
+
+    <!-- EXISTING APP LOGIC -->
+    <script type="module" src="script.js"></script>
+
+    <!-- NEW THEME SWITCH -->
+    <script src="theme.js"></script>
+
+    <!-- EXISTING PWA -->
+    <script type="module" src="pwa.js"></script>
+
+</body>
+</html>
